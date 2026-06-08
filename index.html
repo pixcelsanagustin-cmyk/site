@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Rifas Profesionales</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Iconos de FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <!-- Librería para Exportar a Excel -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+</head>
+<body>
+
+    <header>
+        <div class="info-sorteo">
+            <div class="sorteo-titulo">
+                <span id="estado-sorteo" class="etiqueta-sorteo">Sorteo activo</span>
+                <h1 id="display-empresa">Mi Empresa de Rifas</h1>
+            </div>
+            <p id="display-motivo" class="motivo-sorteo"></p>
+            <div class="detalles-sorteo">
+                <div class="detalle-sorteo destacado">
+                    <span>Premio</span>
+                    <strong id="display-premio">---</strong>
+                </div>
+                <div class="detalle-sorteo">
+                    <span>Precio</span>
+                    <strong id="display-precio">---</strong>
+                </div>
+                <div class="detalle-sorteo">
+                    <span>Loteria</span>
+                    <strong id="display-loteria">---</strong>
+                </div>
+                <div class="detalle-sorteo">
+                    <span>Fecha</span>
+                    <strong id="display-fecha">---</strong>
+                </div>
+            </div>
+        </div>
+        <div class="acciones-header">
+            <div class="contador-cierre">
+                <span>Cierre</span>
+                <strong id="contador-cierre">Sin definir</strong>
+            </div>
+            <button id="btn-config" class="btn-icon" title="Configuracion"><i class="fas fa-cog"></i></button>
+            <div class="menu-sorteo">
+                <button id="btn-menu-sorteo" class="btn-menu-sorteo" title="Opciones del sorteo">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <div id="tablero" class="grid-container">
+            <!-- Los números se generarán con JS -->
+        </div>
+
+        <section class="lista-registros">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
+                <h2>Listado de Participantes</h2>
+                <div>
+                    <button id="btn-enviar-lista-wa" class="btn-wa-lista">
+                        <i class="fab fa-whatsapp"></i> Enviar Lista WhatsApp
+                    </button>
+                    <button id="btn-exportar" class="btn-excel">
+                        <i class="fas fa-file-excel"></i> Descargar Excel
+                    </button>
+                </div>
+            </div>
+            <input type="text" id="busqueda" placeholder="Buscar por nombre, numero o celular..." class="input-busqueda">
+            <table>
+                <thead>
+                    <tr>
+                        <th>N°</th>
+                        <th>Nombre</th>
+                        <th>Celular</th>
+                        <th>Pago</th>
+                        <th>Acción</th>
+                    </tr>
+                </thead>
+                <tbody id="tabla-cuerpo">
+                    <!-- Registros dinámicos -->
+                </tbody>
+            </table>
+        </section>
+    </main>
+
+    <!-- Modal Registro de Usuario -->
+    <div id="modal-usuario" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="cerrarModal('modal-usuario')">&times;</span>
+            <h3>Registrar Número <span id="num-seleccionado"></span></h3>
+            <form id="form-usuario">
+                <input type="hidden" id="input-num">
+                <label>Nombre Completo:</label>
+                <input type="text" id="nombre" required placeholder="Ej. Juan Pérez">
+                
+                <label>Número de Celular:</label>
+                <input type="tel" id="celular" required placeholder="Ej. 3001234567">
+                
+                <label>Método de Pago:</label>
+                <select id="pago">
+                    <option value="Efectivo">Efectivo</option>
+                    <option value="Nequi">Nequi</option>
+                    <option value="Daviplata">Daviplata</option>
+                    <option value="Fiado">Fiado</option>
+                </select>
+
+                <div id="grupo-referencia" class="campo-referencia" style="display:none;">
+                    <label>Codigo de referencia:</label>
+                    <input type="text" id="codigo-referencia" placeholder="Ej. 123456789">
+                </div>
+                
+                <button type="submit" class="btn-guardar">Guardar y Enviar WhatsApp</button>
+                <button type="button" id="btn-pendiente" class="btn-pendiente" style="display:none;">Marcar Pendiente/Pagado</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal Enviar Lista WhatsApp -->
+    <div id="modal-lista-wa" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="cerrarModal('modal-lista-wa')">&times;</span>
+            <h3>Enviar Lista por WhatsApp</h3>
+            <form id="form-lista-wa">
+                <label>Número de WhatsApp:</label>
+                <input type="tel" id="wa-numero" required placeholder="Ej. 3001234567">
+                <button type="submit" class="btn-guardar">Enviar Lista</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal Configuración -->
+    <div id="modal-config" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="cerrarModal('modal-config')">&times;</span>
+            <h3>Configuración del Sorteo</h3>
+            <form id="form-config">
+                <label>Nombre de la Empresa:</label>
+                <input type="text" id="conf-empresa">
+                <label>¿Qué se rifa?:</label>
+                <input type="text" id="conf-premio">
+                <label>Precio de la rifa:</label>
+                <input type="number" id="conf-precio" min="0" step="100" placeholder="Ej. 10000">
+                <label>Motivo de la rifa (opcional):</label>
+                <textarea id="conf-motivo" rows="3" placeholder="Ej. Apoyo para viaje, estudio, salud..."></textarea>
+                <label>Lotería:</label>
+                <input type="text" id="conf-loteria">
+                <label>Fecha del Sorteo:</label>
+                <input type="date" id="conf-fecha">
+                <button type="submit" class="btn-guardar">Actualizar Configuración</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal Tiempo de Cierre -->
+    <div id="modal-cierre" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="cerrarModal('modal-cierre')">&times;</span>
+            <h3>Modificar tiempo de cierre</h3>
+            <form id="form-cierre">
+                <label>Fecha y hora de cierre:</label>
+                <input type="datetime-local" id="conf-cierre">
+                <button type="submit" class="btn-guardar">Guardar tiempo</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal Opciones del Sorteo -->
+    <div id="modal-opciones-sorteo" class="modal">
+        <div class="modal-content modal-opciones-content">
+            <span class="close" onclick="cerrarModal('modal-opciones-sorteo')">&times;</span>
+            <h3>Opciones del sorteo</h3>
+            <div class="opciones-sorteo-lista">
+                <button id="btn-modificar-cierre" type="button">
+                    <i class="fas fa-clock"></i>
+                    <span>Modificar tiempo</span>
+                </button>
+                <button id="btn-cancelar-sorteo" type="button" class="opcion-peligro">
+                    <i class="fas fa-ban"></i>
+                    <span>Cancelar sorteo</span>
+                </button>
+                <button id="btn-limpiar-todo" type="button" class="opcion-peligro">
+                    <i class="fas fa-broom"></i>
+                    <span>Limpiar todo</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

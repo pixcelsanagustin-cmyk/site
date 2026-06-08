@@ -1,0 +1,503 @@
+:root {
+    --primary: #2c3e50;
+    --secondary: #e74c3c; /* Rojo para ocupados */
+    --success: #27ae60; /* Verde para libres */
+    --accent: #f39c12;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f4f7f6;
+    margin: 0;
+    padding: 20px;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    background: linear-gradient(135deg, #22313f 0%, #2c3e50 48%, #34495e 100%);
+    color: white;
+    padding: 24px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    box-shadow: 0 12px 30px rgba(44, 62, 80, 0.18);
+    gap: 20px;
+    position: relative;
+}
+
+.info-sorteo {
+    flex: 1;
+}
+
+.sorteo-titulo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 10px;
+}
+
+.sorteo-titulo h1 {
+    margin: 0;
+    font-size: 30px;
+    line-height: 1.1;
+}
+
+.etiqueta-sorteo {
+    background: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-radius: 999px;
+    color: #f8f9fa;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 6px 10px;
+    text-transform: uppercase;
+}
+
+.etiqueta-sorteo.cancelado {
+    background: rgba(231, 76, 60, 0.22);
+    border-color: rgba(231, 76, 60, 0.55);
+}
+
+.etiqueta-sorteo.cerrado {
+    background: rgba(243, 156, 18, 0.22);
+    border-color: rgba(243, 156, 18, 0.55);
+}
+
+.motivo-sorteo {
+    color: #ecf0f1;
+    font-size: 15px;
+    margin: 0 0 16px;
+    max-width: 760px;
+}
+
+.motivo-sorteo:empty {
+    display: none;
+}
+
+.detalles-sorteo {
+    display: grid;
+    grid-template-columns: minmax(140px, 1.45fr) repeat(3, minmax(102px, 0.85fr));
+    gap: 10px;
+}
+
+.detalle-sorteo {
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 8px;
+    padding: 12px;
+}
+
+.detalle-sorteo span {
+    color: #dfe6e9;
+    display: block;
+    font-size: 12px;
+    font-weight: 700;
+    margin-bottom: 6px;
+    text-transform: uppercase;
+}
+
+.detalle-sorteo strong {
+    color: white;
+    display: block;
+    font-size: 16px;
+    line-height: 1.25;
+    overflow-wrap: anywhere;
+}
+
+.detalle-sorteo.destacado strong {
+    color: #f9ca24;
+    font-size: 18px;
+}
+
+.btn-icon {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 24px;
+    cursor: pointer;
+}
+
+.acciones-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    position: relative;
+}
+
+.contador-cierre {
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 8px;
+    min-width: 135px;
+    padding: 8px 10px;
+}
+
+.contador-cierre span {
+    color: #dfe6e9;
+    display: block;
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1;
+    margin-bottom: 5px;
+    text-transform: uppercase;
+}
+
+.contador-cierre strong {
+    color: white;
+    display: block;
+    font-size: 14px;
+    line-height: 1.2;
+    white-space: nowrap;
+}
+
+.contador-cierre.alerta strong {
+    color: #f9ca24;
+}
+
+.contador-cierre.cancelado strong {
+    color: #ffb3ab;
+}
+
+.menu-sorteo {
+    position: relative;
+}
+
+.btn-menu-sorteo {
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    display: inline-flex;
+    flex-direction: column;
+    gap: 3px;
+    height: 24px;
+    justify-content: center;
+    padding: 4px 8px;
+    width: 18px;
+}
+
+.btn-menu-sorteo span {
+    background: white;
+    border-radius: 50%;
+    display: block;
+    height: 3px;
+    width: 3px;
+}
+
+.btn-limpiar {
+    background: var(--secondary);
+    color: white;
+    border: none;
+    padding: 10px 14px;
+    border-radius: 5px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: bold;
+}
+
+.btn-limpiar:hover {
+    background: #c0392b;
+}
+
+@media (max-width: 600px) {
+    header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+    }
+
+    .acciones-header {
+        width: 100%;
+        justify-content: space-between;
+        flex-wrap: wrap;
+    }
+
+    .contador-cierre {
+        flex: 1;
+        min-width: 160px;
+    }
+
+    .detalles-sorteo {
+        grid-template-columns: 1fr 1fr;
+        width: 100%;
+    }
+
+    .sorteo-titulo h1 {
+        font-size: 24px;
+    }
+}
+
+.grid-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(60px, 1fr));
+    gap: 10px;
+    margin-bottom: 30px;
+}
+
+.numero {
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--success);
+    color: white;
+    font-weight: bold;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+.numero:hover {
+    transform: scale(1.1);
+}
+
+.numero.ocupado {
+    background-color: var(--secondary);
+    cursor: not-allowed;
+}
+
+.numero.fiado-pendiente {
+    background-color: #f1c40f;
+    cursor: not-allowed;
+}
+
+.numero.fiado-pagado {
+    background-color: #e74c3c;
+    cursor: not-allowed;
+}
+
+.numero.bloqueado {
+    background-color: #95a5a6;
+    cursor: not-allowed;
+    opacity: 0.75;
+}
+
+/* Modales */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 100;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0,0,0,0.5);
+}
+
+.modal-content {
+    background-color: white;
+    margin: 4vh auto;
+    padding: 25px;
+    width: 90%;
+    max-width: 400px;
+    border-radius: 10px;
+    max-height: 86vh;
+    overflow-y: auto;
+}
+
+.close {
+    float: right;
+    font-size: 28px;
+    cursor: pointer;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+}
+
+form input, form select, form textarea {
+    margin: 10px 0;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    font-family: inherit;
+    font-size: 14px;
+}
+
+form textarea {
+    resize: vertical;
+}
+
+.modal-opciones-content {
+    max-width: 320px;
+}
+
+.opciones-sorteo-lista {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.opciones-sorteo-lista button {
+    align-items: center;
+    background: #f4f7f6;
+    border: 1px solid #e4e9e7;
+    border-radius: 8px;
+    color: #2c3e50;
+    cursor: pointer;
+    display: flex;
+    font-weight: 700;
+    gap: 10px;
+    padding: 12px;
+    text-align: left;
+}
+
+.opciones-sorteo-lista button:hover {
+    border-color: var(--primary);
+}
+
+.opciones-sorteo-lista .opcion-peligro {
+    color: var(--secondary);
+}
+
+.btn-guardar {
+    background: var(--primary);
+    color: white;
+    padding: 12px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+.btn-pendiente {
+    background: #f1c40f;
+    color: #333;
+    border: none;
+    padding: 8px;
+    border-radius: 5px;
+    cursor: pointer;
+    margin-top: 10px;
+    font-weight: bold;
+}
+
+/* Tabla */
+.lista-registros {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th, td {
+    padding: 12px;
+    border-bottom: 1px solid #ddd;
+    text-align: left;
+}
+
+.btn-eliminar {
+    background: var(--secondary);
+    color: white;
+    border: none;
+    padding: 5px 10px;
+    border-radius: 3px;
+    cursor: pointer;
+}
+
+.btn-excel {
+    background-color: #217346; /* Verde característico de Excel */
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 5px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: bold;
+    transition: background 0.3s;
+}
+
+.btn-excel:hover {
+    background-color: #1a5a37;
+}
+
+.btn-wa-lista {
+    background: #25D366;
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 5px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: bold;
+    margin-right: 10px;
+}
+
+.btn-wa-lista:hover {
+    background: #1ea954;
+}
+
+.input-busqueda {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 15px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    font-size: 16px;
+    box-sizing: border-box;
+    outline: none;
+}
+
+.input-busqueda:focus {
+    border-color: var(--primary);
+}
+
+.btn-estado {
+    border: none;
+    padding: 5px 10px;
+    border-radius: 3px;
+    cursor: pointer;
+    margin-right: 5px;
+}
+
+.btn-estado.pendiente {
+    background: #f1c40f;
+    color: #333;
+}
+
+.btn-estado.pagado {
+    background: #27ae60;
+    color: white;
+}
+
+.badge-pagado {
+    background: #27ae60;
+    color: white;
+    padding: 5px 10px;
+    border-radius: 3px;
+    font-size: 12px;
+}
+
+.btn-accion {
+    background: var(--primary);
+    color: white;
+    border: none;
+    width: 30px;
+    height: 30px;
+    border-radius: 4px;
+    cursor: pointer;
+    margin-right: 3px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.btn-accion:hover {
+    opacity: 0.8;
+}
+
+.btn-eliminar-icono {
+    background: var(--secondary);
+}
